@@ -2,7 +2,7 @@
 #include <stdlib.h>
 struct HangmanWord {
     char *secret;
-    char *guess;
+    char *guessed;
 };
 
 int strlen(char *wort) {
@@ -10,6 +10,16 @@ int strlen(char *wort) {
     for (; wort[sz] != '\0'; sz++)
         ;
     return sz;
+}
+
+int check(struct HangmanWord *hw) {
+    int x = 0;
+    for (int i = 0; hw->guessed[i] != '\0'; i++) {
+        if (hw->guessed[i] != hw->secret[i]) {
+            x++;
+        }
+    }
+    return x;
 }
 
 void dump(char *wort) {
@@ -36,15 +46,17 @@ char normalize(char c) {
         return c;
 }
 
-int check(struct HangmanWord *hw, char c) {
-    if (strlen(hw -> secret) == 0 || strlen(hw -> secret) != strlen(hw -> guess))
+int reveal(struct HangmanWord *hw, char c) {
+    if (strlen(hw -> secret) == 0 || strlen(hw -> secret) != strlen(hw -> guessed))
         return -1;
+    int hits = 0;
     for (int i = 0; hw->secret[i] != '\0'; i++) {
         if (hw->secret[i] == c) {
-            hw->guess[i] = c;
+            hw->guessed[i] = c;
+            hits++;
         }
     }
-    return 0;
+    return hits;
 }
 
 char* init(int sz, char c) {
@@ -56,24 +68,35 @@ char* init(int sz, char c) {
     return wort;
 }
 
-int main() {
-    char *wort1 = "WORT";
-    char *wort2 = init(strlen(wort1), '?');
+char ask() {
+    char c;
+    printf("Enter a letter: ");
+    scanf(" %c", &c);
+    return c;
+}
 
+int main() {
     struct HangmanWord hw = {
         .secret = "REDBULL4EVER", 
-        .guess = init(strlen(hw.secret), '?')
+        .guessed = init(strlen(hw.secret), '?')
     };
 
-    dump(hw.guess);
-    check(&hw, 'E');
-    dump(hw.guess);
-    
-    //dump(hw.guessed);
-    //check(wort1, wort2, 'X');
-    //dump(hw.guessed);
+    const int trials = 10;
+    char c;
 
-    //free(hw.guessed);
+    for (int i = 0; i < trials || !check(&hw);) {
+        dump(hw.guessed);
+        if (reveal(&hw, ask()) > 0) {
+            i++;
+        }
+        if (check(&hw) == 0) {
+            printf("You finished\n");
+            break;
+        }
+    }
+
+    dump(hw.guessed);
+    free(hw.guessed);
 
     return 0;
 }
