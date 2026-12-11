@@ -34,7 +34,7 @@ int check(const struct HangmanWord *hw) {
     return 1;
 }
 
-void dump(const char *wort) {
+void dump(const char *wort) {   
     for (int i = 0; wort[i] != '\0'; i++) {
         printf("%c ", wort[i]);
     }
@@ -87,7 +87,7 @@ char ask() {
     return c;
 }
 
-// TODO: Abbruch wenn Wort gleich
+// TODO: Abbruch wenn Wort gleichh
 int main() {
     struct HangmanWord hw = {
         .secret = "REDBULL4EVER",
