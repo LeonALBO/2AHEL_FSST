@@ -11,25 +11,23 @@ struct Kunde {
 
 //typedef
 typedef enum {
-    CREATE;
-    SEARECH;
-    UPDATE;
-    DELETE;
-    QUIT;
-}
+    CREATE,
+    SEARECH,
+    UPDATE,
+    DELETE,
+    QUIT,
+} Operations;
 
 //Create
-void create(char* vorname, char* nachname, char* email, int i) {
+void create(char* vorname, char* nachname, char* email) {
     printf("Vorname: ");
-    scanf("%s", vorname[i]);
+    scanf("%s", vorname);
 
     printf("\nNachname: \n");
-    scanf("%s", nachname[i]);
+    scanf("%s", nachname);
 
     printf("E-Mail: ");
-    scanf("%s", email[i]);
-
-    i++;
+    scanf("%s", email);
 }
 
 //Delete
